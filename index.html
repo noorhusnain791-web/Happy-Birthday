@@ -1,33 +1,221 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Nadeem! 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fff1f5;
+    --ink: #4a2c4f;
+    --pink: #ff8fb1;
+    --pink-d: #f0628f;
+    --cream: #fff8e7;
+    --lav: #c9b6ff;
+    --mint: #9be7c4;
+    --sun: #ffd86b;
+    --card: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #2a1730; --ink: #ffeaf3; --card: #3b2342; --cream: #ffe9b8; }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    text-align: center;
+    overflow-x: hidden;
+    padding: 0 16px 48px;
+  }
 
+  /* floating balloons */
+  .balloons { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .balloon {
+    position: absolute; bottom: -120px; width: 46px; height: 58px; border-radius: 50% 50% 48% 48%;
+    animation: rise linear infinite; opacity: .85;
+  }
+  .balloon::after {
+    content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 50px;
+    background: currentColor; opacity: .4;
+  }
+  @keyframes rise { to { transform: translateY(-120vh) rotate(8deg); } }
 
-✦ A DAY TO CELEBRATE
-A LITTLE PAGE, A BIG WISH
-TODAY IS ALL ABOUT YOU
-🎂
-Happy Birthday
-Nadeem.
-Some days deserve a little extra sparkle. Today is one of them. Here's a small surprise made just for you.
-Open your birthday surprise ✨
-SCROLL TO FEEL THE WISH ↓
-A MESSAGE FROM THE HEART
-To an amazing friend
-A birthday is more than a date on the calendar. It's a reminder of all the memories made, all the lessons learned, and all the beautiful moments still waiting ahead.
-Nadeem, may this new chapter bring you genuine happiness, good health, endless opportunities, and the courage to turn every big dream into reality. Keep being the wonderful person you are.
-WITH RESPECT & BEST WISHES
-THE WISHES
-May life bring you…
-🌟
-Big Dreams
-The confidence to dream boldly and the strength to make those dreams happen.
-🤍
-True Happiness
-Peace in your heart, laughter in your days, and good people by your side.
-🚀
-Great Success
-New doors, exciting opportunities, and achievements worth celebrating.
-ONE LAST THING
-Keep shining, Nadeem.
-May every candle on your cake become a wish, and may life surprise you with even better things.
-Happy Birthday! ✦
-Made with good wishes, especially for you.
-© A LITTLE BIRTHDAY SURPRISE FOR NADEEM · 26 NOVEMBER 2026
+  main { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+  h1 { font-size: clamp(2.2rem, 9vw, 3.8rem); font-weight: 800; line-height: 1.05; padding-top: 40px; }
+  h1 span { display: block; color: var(--pink-d); }
+  .sub { margin: 12px auto 0; max-width: 32ch; font-size: 1.15rem; }
+
+  /* cake */
+  .stage { margin: 36px auto 0; width: 260px; cursor: pointer; }
+  .candles { display: flex; justify-content: center; gap: 34px; height: 70px; align-items: flex-end; }
+  .candle { position: relative; width: 12px; height: 44px; border-radius: 4px; background: repeating-linear-gradient(45deg, #fff 0 6px, var(--pink) 6px 12px); }
+  .flame {
+    position: absolute; left: 50%; bottom: 100%; width: 14px; height: 22px; margin-left: -7px;
+    background: radial-gradient(circle at 50% 70%, #fff6c2, var(--sun) 55%, #ff9a3c);
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    transform-origin: 50% 100%; animation: flicker .5s ease-in-out infinite alternate;
+    transition: opacity .25s, transform .25s;
+  }
+  .out .flame { opacity: 0; transform: scale(.2); animation: none; }
+  .smoke { position: absolute; left: 50%; bottom: 100%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #bbb; opacity: 0; }
+  .out .smoke { animation: puff 1.2s ease-out forwards; }
+  @keyframes flicker { from { transform: rotate(-4deg) scaleY(1); } to { transform: rotate(4deg) scaleY(1.12); } }
+  @keyframes puff { 0% { opacity: .7; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-40px) scale(3); } }
+
+  .tier { margin: 0 auto; position: relative; border-radius: 18px 18px 6px 6px; }
+  .tier.top { width: 150px; height: 58px; background: var(--pink); }
+  .tier.bot { width: 230px; height: 74px; background: var(--lav); margin-top: -4px; }
+  .tier::before { /* icing drips */
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 20px; border-radius: 18px 18px 0 0;
+    background: radial-gradient(circle at 10px 100%, var(--cream) 9px, transparent 10px) 0 0 / 24px 20px repeat-x, var(--cream);
+    clip-path: inset(0 0 -8px 0);
+  }
+  .tier .dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--sun); }
+  .plate { width: 270px; height: 16px; margin: -2px auto 0 -5px; border-radius: 50%; background: var(--mint); box-shadow: 0 6px 0 rgba(0,0,0,.08); }
+
+  .hint { margin-top: 18px; font-weight: 700; }
+  .btn {
+    margin-top: 14px; font: inherit; font-weight: 700; font-size: 1.05rem;
+    background: var(--pink-d); color: #fff; border: 0; border-radius: 999px; padding: 12px 26px;
+    box-shadow: 0 5px 0 #c2406d; cursor: pointer; transition: transform .1s, box-shadow .1s;
+  }
+  .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #c2406d; }
+  .btn:focus-visible, .stage:focus-visible { outline: 3px solid var(--lav); outline-offset: 4px; border-radius: 12px; }
+
+  /* wish reveal */
+  .wish {
+    max-height: 0; opacity: 0; overflow: hidden; transition: max-height .6s ease, opacity .6s ease;
+  }
+  .out ~ .wish, .wish.show { max-height: 900px; opacity: 1; }
+  .big { font-size: 1.6rem; font-weight: 800; margin: 26px 0 6px; }
+  .cards { display: grid; gap: 14px; margin-top: 20px; }
+  .card {
+    background: var(--card); border-radius: 22px; padding: 18px 20px; font-size: 1.08rem;
+    box-shadow: 0 6px 0 rgba(240, 98, 143, .25); border: 3px solid var(--pink);
+  }
+  .card:nth-child(2) { border-color: var(--lav); box-shadow: 0 6px 0 rgba(160, 130, 255, .3); }
+  .card:nth-child(3) { border-color: var(--mint); box-shadow: 0 6px 0 rgba(60, 190, 140, .3); }
+  .sign { margin-top: 28px; font-size: 1.1rem; }
+
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .balloon, .flame { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="balloons" id="balloons" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<main id="app">
+  <h1>Happy Birthday <span>Nadeem! 🎉</span></h1>
+  <p class="sub">Aaj ka din sirf tumhara hai, yaar. Chalo cake kaatte hain!</p>
+
+  <div class="stage" id="cake" role="button" tabindex="0" aria-label="Mombattiyan bujhao">
+    <div class="candles">
+      <div class="candle"><i class="flame"></i><i class="smoke"></i></div>
+      <div class="candle"><i class="flame"></i><i class="smoke"></i></div>
+      <div class="candle"><i class="flame"></i><i class="smoke"></i></div>
+    </div>
+    <div class="tier top"><i class="dot" style="left:22px;top:34px"></i><i class="dot" style="left:70px;top:38px"></i><i class="dot" style="right:24px;top:32px"></i></div>
+    <div class="tier bot"><i class="dot" style="left:30px;top:40px"></i><i class="dot" style="left:104px;top:46px"></i><i class="dot" style="right:34px;top:38px"></i></div>
+    <div class="plate"></div>
+  </div>
+
+  <p class="hint" id="hint">Cake pe tap karo aur mombattiyan bujhao 🕯️</p>
+  <button class="btn" id="btn" type="button">Mombatti bujhao</button>
+
+  <section class="wish" id="wish">
+    <p class="big">Wish pooori hogi, InshaAllah! ✨</p>
+    <div class="cards">
+      <div class="card">🎈 Allah tumhein hamesha khush aur sehatmand rakhe.</div>
+      <div class="card">🍰 Tumhari wajah se hamari mehfilen kamal hoti hain. Tum jaisa dost nahi mila.</div>
+      <div class="card">🎁 Ye saal tumhare liye bohat saari khushiyan, kamyabiyan aur achi achi surprises le kar aaye!</div>
+    </div>
+    <p class="sign">Dher saara pyaar,<br><b>Tumhara dost 💖</b></p>
+    <button class="btn" id="again" type="button">Dobara jalao 🔥</button>
+  </section>
+</main>
+
+<script>
+  const app = document.getElementById('app');
+  const cake = document.getElementById('cake');
+  const btn = document.getElementById('btn');
+  const hint = document.getElementById('hint');
+  const wish = document.getElementById('wish');
+  const again = document.getElementById('again');
+
+  /* balloons */
+  const colors = ['#ff8fb1', '#c9b6ff', '#9be7c4', '#ffd86b', '#8ecbff'];
+  const bl = document.getElementById('balloons');
+  for (let i = 0; i < 9; i++) {
+    const b = document.createElement('div');
+    b.className = 'balloon';
+    b.style.left = (Math.random() * 92) + '%';
+    b.style.background = colors[i % colors.length];
+    b.style.color = colors[i % colors.length];
+    b.style.animationDuration = (11 + Math.random() * 10) + 's';
+    b.style.animationDelay = (-Math.random() * 15) + 's';
+    bl.appendChild(b);
+  }
+
+  /* confetti */
+  const cv = document.getElementById('confetti');
+  const ctx = cv.getContext('2d');
+  let parts = [], running = false;
+  function size() { cv.width = innerWidth; cv.height = innerHeight; }
+  addEventListener('resize', size); size();
+
+  function burst() {
+    for (let i = 0; i < 140; i++) {
+      parts.push({
+        x: innerWidth / 2, y: innerHeight * 0.35,
+        vx: (Math.random() - 0.5) * 14, vy: Math.random() * -13 - 3,
+        w: 6 + Math.random() * 6, h: 8 + Math.random() * 8,
+        r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4,
+        c: colors[(Math.random() * colors.length) | 0], life: 0
+      });
+    }
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }
+  function tick() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    parts.forEach(p => {
+      p.vy += 0.3; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+    });
+    parts = parts.filter(p => p.y < innerHeight + 30 && p.life < 220);
+    if (parts.length) requestAnimationFrame(tick); else { running = false; ctx.clearRect(0, 0, cv.width, cv.height); }
+  }
+
+  /* blow out / relight */
+  function blow() {
+    if (app.classList.contains('out')) return;
+    app.classList.add('out');
+    wish.classList.add('show');
+    hint.textContent = 'Yaaay! Sab mombattiyan bujh gayin 🎊';
+    btn.style.display = 'none';
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) burst();
+    setTimeout(() => wish.scrollIntoView({ behavior: 'smooth', block: 'center' }), 500);
+  }
+  function relight() {
+    app.classList.remove('out');
+    wish.classList.remove('show');
+    hint.textContent = 'Cake pe tap karo aur mombattiyan bujhao 🕯️';
+    btn.style.display = '';
+    scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  cake.addEventListener('click', blow);
+  cake.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); blow(); } });
+  btn.addEventListener('click', blow);
+  again.addEventListener('click', relight);
+</script>
+</body>
+</html>
